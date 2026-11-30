@@ -24,9 +24,12 @@ export function createArrList(arr) {
         const li = document.createElement('li');
         li.textContent = item;
 
-        li.addEventListener('mouseenter', () => {
+        const handleHover = () => {
             li.setAttribute('title', li.textContent);
-        });
+        };
+
+        li.addEventListener('mouseover', handleHover);
+        li.addEventListener('mouseenter', handleHover);
 
         ul.appendChild(li);
     });
